@@ -5,26 +5,22 @@
   ],
   "service": "devcontainer",
   "workspaceFolder": "/workspaces/zetatrace-sb",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-from-docker:1": {}
+  },
+  "overrideFeatureInstallOrder": [
+    "ghcr.io/devcontainers/features/docker-from-docker:1"
+  ],
   "forwardPorts": [
-    8000, // Kong API Gateway
-    3000, // Studio
-    5432  // PostgreSQL
+    8000 // Supabase Studio (Kong) API Gateway
   ],
   "containerEnv": {
-    "DOCKER_SOCKET_LOCATION": "${env:DOCKER_SOCKET_LOCATION}"
+    "DOCKER_SOCKET_LOCATION": "/var/run/docker.sock"
   },
   "portsAttributes": {
     "8000": {
-      "label": "Supabase API",
-      "onAutoForward": "notify"
-    },
-    "3000": {
       "label": "Supabase Studio",
-      "onAutoForward": "openBrowser"
-    },
-    "5432": {
-      "label": "PostgreSQL",
-      "onAutoForward": "silent"
+      "onAutoForward": "notify"
     }
   },
   "mounts": [

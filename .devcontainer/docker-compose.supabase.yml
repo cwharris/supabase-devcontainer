@@ -3,15 +3,56 @@ x-extends-file: &extends-file
 
 services:
 
-  vector:
+  studio:
     extends:
       <<: *extends-file
-      service: vector
+      service: studio
 
   kong:
     extends:
       <<: *extends-file
       service: kong
+
+  auth:
+    extends:
+      <<: *extends-file
+      service: auth
+
+  rest:
+    extends:
+      <<: *extends-file
+      service: rest
+
+  realtime:
+    extends:
+      <<: *extends-file
+      service: realtime
+
+  storage:
+    extends:
+      <<: *extends-file
+      service: storage
+
+  imgproxy:
+    extends:
+      <<: *extends-file
+      service: imgproxy
+
+
+  meta: 
+    extends:
+      <<: *extends-file
+      service: meta
+
+  functions:
+    extends:
+      <<: *extends-file
+      service: functions
+
+  analytics:
+    extends:
+      <<: *extends-file
+      service: analytics
 
   db:
     extends:
@@ -20,15 +61,10 @@ services:
     ports:
       - "5433:5432"  # Direct database access (pooler uses 5432)
 
-  auth:
+  vector:
     extends:
       <<: *extends-file
-      service: auth
-
-  analytics:
-    extends:
-      <<: *extends-file
-      service: analytics
+      service: vector
 
   supavisor:
     extends:
