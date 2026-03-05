@@ -1,0 +1,39 @@
+x-extends-file: &extends-file
+  file: ./supabase/docker/docker-compose.yml
+
+services:
+
+  vector:
+    extends:
+      <<: *extends-file
+      service: vector
+
+  kong:
+    extends:
+      <<: *extends-file
+      service: kong
+
+  db:
+    extends:
+      <<: *extends-file
+      service: db
+    ports:
+      - "5433:5432"  # Direct database access (pooler uses 5432)
+
+  auth:
+    extends:
+      <<: *extends-file
+      service: auth
+
+  analytics:
+    extends:
+      <<: *extends-file
+      service: analytics
+
+  supavisor:
+    extends:
+      <<: *extends-file
+      service: supavisor
+
+volumes:
+  db-config:

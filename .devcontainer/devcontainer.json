@@ -1,0 +1,47 @@
+{
+  "name": "Zetatrace Development",
+  "dockerComposeFile": [
+    "docker-compose.yml"
+  ],
+  "service": "devcontainer",
+  "workspaceFolder": "/workspaces/zetatrace-sb",
+  "forwardPorts": [
+    8000, // Kong API Gateway
+    3000, // Studio
+    5432  // PostgreSQL
+  ],
+  "containerEnv": {
+    "DOCKER_SOCKET_LOCATION": "${env:DOCKER_SOCKET_LOCATION}"
+  },
+  "portsAttributes": {
+    "8000": {
+      "label": "Supabase API",
+      "onAutoForward": "notify"
+    },
+    "3000": {
+      "label": "Supabase Studio",
+      "onAutoForward": "openBrowser"
+    },
+    "5432": {
+      "label": "PostgreSQL",
+      "onAutoForward": "silent"
+    }
+  },
+  "mounts": [
+    "source=/var/run/docker.sock,target=/var/run/docker.sock,type=bind"
+  ],
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "GitHub.copilot",
+        "GitHub.copilot-chat",
+        "ms-azuretools.vscode-docker"
+      ]
+    }
+  },
+  "onCreateCommand": "bash .devcontainer/bin/launch/on-create-command.sh",
+  "postCreateCommand": "bash .devcontainer/bin/launch/post-create-command.sh",
+  "postStartCommand": "bash .devcontainer/bin/launch/post-start-command.sh",
+  "initializeCommand": "bash .devcontainer/bin/launch/initialize-command.sh",
+  "remoteUser": "vscode"
+}

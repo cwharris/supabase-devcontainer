@@ -1,0 +1,24 @@
+include:
+  - path: ./docker-compose.supabase.yml
+    env_file: .env.supabase
+
+services:
+
+  # Devcontainer service for development
+  devcontainer:
+    image: mcr.microsoft.com/devcontainers/base:ubuntu
+    container_name: zetatrace-devcontainer
+    volumes:
+      - ..:/workspaces/zetatrace-sb:cached
+    command: sleep infinity
+    network_mode: service:kong
+    depends_on:
+      - kong
+      - db
+      - auth
+    environment:
+      # Supabase connection details
+      SUPABASE_URL: http://kong:8000
+      POSTGRES_HOST: db
+      POSTGRES_PORT: 5432
+      DOCKER_SOCKET_LOCATION: /var/run/docker.sock
